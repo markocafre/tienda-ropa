@@ -2,20 +2,6 @@ let productos = cargarProductos();
 
 const NUMERO_WHATSAPP = "5491100000000"; // reemplazá por el número real
 
-function calcularEstado(producto) {
-  let disponibles = 0;
-  let reservadas = 0;
-
-  for (const variante of producto.variantes) {
-    disponibles += variante.stock - variante.reservadas;
-    reservadas += variante.reservadas;
-  }
-
-  if (disponibles > 0) return "disponible";
-  if (reservadas > 0) return "reservado";
-  return "agotado";
-}
-
 function crearLinkWhatsApp(producto) {
   const mensaje = `Hola! Me interesa "${producto.nombre}". ¿Sigue disponible?`;
   return `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
