@@ -28,3 +28,4 @@ function calcularEstado(producto) {
   if (reservadas > 0) return "reservado";
   return "agotado";
 }
+const API_URL = "http://127.0.0.1:8000";

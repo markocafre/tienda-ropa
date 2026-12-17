@@ -64,7 +64,9 @@ function aplicarFiltros() {
   if (ordenActual === "mayor") resultado.sort((a, b) => b.precio - a.precio);
 
   if (resultado.length === 0) {
-    catalogo.innerHTML = "<p>No encontramos prendas con esos filtros.</p>";
+  catalogo.innerHTML = productos.length === 0
+    ? "<p>Todavía no hay prendas cargadas. Volvé pronto.</p>"
+    : "<p>No encontramos prendas con esos filtros.</p>";
     contador.textContent = "";
   } else {
     mostrar(resultado);

@@ -1,0 +1,129 @@
+.panel {
+  background-color: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 500px;
+}
+
+form label {
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+form input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.btn-principal {
+  margin-top: 14px;
+  padding: 12px;
+  background-color: #1e1e2f;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn-secundario {
+  margin-top: 10px;
+  padding: 8px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: white;
+  cursor: pointer;
+}
+
+.mensaje {
+  color: #b00020;
+  min-height: 1.2em;
+}
+
+.fila {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.fila-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.fila-cabecera h3 {
+  margin: 0 0 4px;
+}
+
+.fila-cabecera p {
+  margin: 0;
+  color: #666;
+}
+
+.variante {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid #eee;
+  margin-top: 10px;
+}
+
+.talle-nombre {
+  font-weight: bold;
+  min-width: 30px;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.acciones button {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: white;
+  cursor: pointer;
+}
+
+.acciones button:hover {
+  background-color: #f0f0f0;
+}
+
+.btn-eliminar {
+  margin-top: 10px;
+  padding: 6px 12px;
+  background-color: #f5b5b5;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.btn-salir {
+  margin-top: 12px;
+  padding: 6px 14px;
+  border: 1px solid #fff;
+  border-radius: 6px;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
