@@ -187,21 +187,37 @@ formulario.addEventListener("submit", async (evento) => {
     return;
   }
 
-  const nuevaPrenda = {
-    nombre: document.getElementById("nombre").value.trim(),
-    drop: document.getElementById("drop").value.trim(),
-    descripcion: document.getElementById("descripcion").value.trim(),
-    precio: Number(document.getElementById("precio").value),
-    imagen: "img/" + document.getElementById("imagen").value.trim(),
-    variantes: variantes,
-  };
+  const archivo = document.getElementById("foto").files[0];
+  if (!archivo) {
+    avisar("Elegí una foto.");
+    return;
+  }
+  if (archivo.size > 5 * 1024 * 1024) {
+    avisar("La foto pesa más de 5 MB.");
+    return;
+  }
 
   try {
+    // 1) Sube la foto y recibe la ruta donde quedó guardada
+    avisar("Subiendo foto...");
+    const datosFoto = new FormData();
+    datosFoto.append("archivo", archivo);    // el nombre "archivo" tiene que coincidir con main.py
+    const subida = await llamarAPI("/imagenes", { method: "POST", body: datosFoto });
+
+    // 2) Crea la prenda con esa ruta
     await llamarAPI("/productos", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(nuevaPrenda),
+      body: JSON.stringify({
+        nombre: document.getElementById("nombre").value.trim(),
+        drop: document.getElementById("drop").value.trim(),
+        descripcion: document.getElementById("descripcion").value.trim(),
+        precio: Number(document.getElementById("precio").value),
+        imagen: subida.ruta,
+        variantes: variantes,
+      }),
     });
+
     formulario.reset();
     await recargar();
     avisar("Prenda agregada.");
