@@ -1,129 +1,100 @@
-.panel {
-  background-color: white;
-  border-radius: 8px;
-  padding: 20px;
-  margin-bottom: 20px;
+[hidden] { display: none !important; }
+
+.sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
 }
 
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  max-width: 500px;
-}
+.panel { background-color: #fff; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
 
-form label {
-  font-weight: bold;
-  margin-top: 8px;
+/* ---------- Formularios ---------- */
+form { display: flex; flex-direction: column; gap: 6px; max-width: 640px; }
+form label { font-weight: bold; margin-top: 8px; }
+form input, form select, form textarea {
+  padding: 10px; border: 1px solid #ccc; border-radius: 6px;
+  font-size: 16px; font-family: inherit; width: 100%;
 }
+form input[type="file"] { padding: 8px; }
 
-form input {
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 16px;
-}
+fieldset { border: 1px solid #ddd; border-radius: 8px; margin: 14px 0 0; padding: 10px 14px 14px; }
+legend { font-weight: bold; padding: 0 6px; }
+
+.dos-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tres-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+@media (max-width: 520px) { .dos-col, .tres-col { grid-template-columns: 1fr; } }
+
+.ayuda { margin: 8px 0 0; color: #666; font-size: 13px; }
+.botones-form { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 
 .btn-principal {
-  margin-top: 14px;
-  padding: 12px;
-  background-color: #1e1e2f;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  font-size: 16px;
-  cursor: pointer;
+  margin-top: 14px; padding: 12px 18px; background-color: #1e1e2f; color: #fff;
+  border: none; border-radius: 6px; font-size: 16px; cursor: pointer;
 }
+.btn-principal:disabled { opacity: 0.6; cursor: wait; }
+.botones-form .btn-principal { margin-top: 0; }
 
 .btn-secundario {
-  margin-top: 10px;
-  padding: 8px 14px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  background-color: white;
-  cursor: pointer;
-}
-
-.mensaje {
-  color: #b00020;
-  min-height: 1.2em;
-}
-
-.fila {
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 15px;
-  margin-bottom: 15px;
-}
-
-.fila-cabecera {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.fila-cabecera h3 {
-  margin: 0 0 4px;
-}
-
-.fila-cabecera p {
-  margin: 0;
-  color: #666;
-}
-
-.variante {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 0;
-  border-top: 1px solid #eee;
-  margin-top: 10px;
-}
-
-.talle-nombre {
-  font-weight: bold;
-  min-width: 30px;
-}
-
-.acciones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.acciones button {
-  padding: 6px 10px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  background-color: white;
-  cursor: pointer;
-}
-
-.acciones button:hover {
-  background-color: #f0f0f0;
-}
-
-.btn-eliminar {
-  margin-top: 10px;
-  padding: 6px 12px;
-  background-color: #f5b5b5;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-[hidden] {
-  display: none !important;
+  padding: 10px 16px; border: 1px solid #ccc; border-radius: 6px;
+  background-color: #fff; cursor: pointer; font-size: 14px;
 }
 
 .btn-salir {
-  margin-top: 12px;
-  padding: 6px 14px;
-  border: 1px solid #fff;
-  border-radius: 6px;
-  background: none;
-  color: #fff;
-  cursor: pointer;
+  margin-top: 12px; padding: 6px 14px; border: 1px solid #fff;
+  border-radius: 6px; background: none; color: #fff; cursor: pointer;
+}
+
+.mensaje { color: #b00020; min-height: 1.2em; }
+
+/* ---------- Drops ---------- */
+form.fila-form { max-width: none; flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+form.fila-form > div { display: flex; flex-direction: column; gap: 6px; }
+form.fila-form .btn-principal { margin-top: 0; }
+
+.fila-drop {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  padding: 10px 0; border-top: 1px solid #eee;
+}
+.fila-drop strong { min-width: 120px; }
+.fila-drop select, .fila-drop input {
+  padding: 6px 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px;
+}
+
+/* ---------- Prendas ---------- */
+.fila { border: 1px solid #ddd; border-radius: 8px; padding: 15px; margin-bottom: 15px; }
+.fila-cabecera { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.prenda-datos { display: flex; gap: 12px; align-items: flex-start; }
+.fila-cabecera h3 { margin: 0 0 4px; }
+.fila-cabecera p { margin: 0; color: #666; font-size: 14px; }
+
+.mini {
+  width: 56px; height: 70px; object-fit: cover; border-radius: 6px;
+  background: #eee; flex-shrink: 0;
+}
+
+.estado {
+  display: inline-block; padding: 4px 10px; border-radius: 12px;
+  font-size: 13px; color: #222; text-transform: capitalize;
+}
+.estado.disponible { background-color: #b7f0c1; }
+.estado.reservado { background-color: #ffe9a8; }
+.estado.agotado { background-color: #f5b5b5; }
+
+.variante {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  padding: 10px 0; border-top: 1px solid #eee; margin-top: 10px;
+}
+.talle-nombre { font-weight: bold; min-width: 30px; }
+.punto { width: 14px; height: 14px; border-radius: 50%; border: 1px solid #bbb; display: inline-block; }
+
+.acciones { display: flex; flex-wrap: wrap; gap: 6px; }
+.acciones button {
+  padding: 6px 10px; border: 1px solid #ccc; border-radius: 6px;
+  background-color: #fff; cursor: pointer;
+}
+.acciones button:hover { background-color: #f0f0f0; }
+
+.botones-fila { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.btn-eliminar {
+  padding: 6px 12px; background-color: #f5b5b5; border: none;
+  border-radius: 6px; cursor: pointer;
 }

@@ -1,7 +1,7 @@
 import os
 import time
 import uuid
-from datetime import date
+from datetime import datetime
 from pathlib import Path
 from typing import Literal, get_args
 
@@ -69,14 +69,14 @@ def get_db():
 # ---------- Valores permitidos (una sola fuente de verdad) ----------
 Categoria = Literal["remeras", "pantalones", "medias", "gorras"]
 CATEGORIAS = list(get_args(Categoria))
-Etiqueta = Literal["frente", "espalda", "estampado", "detalle"]
+Etiqueta = Literal["frente", "espalda", "estampado", "detalle", "modelo"]
 EstadoDrop = Literal["proximo", "actual", "pasado"]
 
 
 # ---------- Formato de los datos que se aceptan ----------
 class DropNuevo(BaseModel):
     nombre: str = Field(min_length=1, max_length=60)
-    fecha: date | None = None
+    fecha: datetime | None = None
     estado: EstadoDrop = "proximo"
 
 

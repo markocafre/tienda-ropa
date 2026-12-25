@@ -10,52 +10,131 @@
 <body>
 <header>
     <h1>Panel del gerente</h1>
-    <p>Gestión de prendas y stock</p>
+    <p>Drops, prendas y stock</p>
     <button type="button" id="btn-salir" class="btn-salir" hidden>Cerrar sesión</button>
 </header>
 
 <main>
-    <!-- Pantalla de contraseña: es lo primero que se ve -->
     <section class="panel" id="pantalla-login">
         <h2>Iniciar sesión</h2>
-
         <form id="form-login">
             <label for="password">Contraseña</label>
             <input type="password" id="password" autocomplete="current-password" required>
             <button type="submit" class="btn-principal">Entrar</button>
         </form>
-
-        <p id="mensaje-login" class="mensaje"></p>
+        <p id="mensaje-login" class="mensaje" role="status"></p>
     </section>
 
-    <!-- El panel de verdad: oculto hasta que se inicie sesión -->
     <div id="panel-admin" hidden>
+
         <section class="panel">
-            <h2>Agregar prenda</h2>
+            <h2>Drops</h2>
+            <form id="form-drop" class="fila-form">
+                <div>
+                    <label for="drop-nombre">Nombre</label>
+                    <input type="text" id="drop-nombre" maxlength="60" placeholder="Ej: Drop 02" required>
+                </div>
+                <div>
+                    <label for="drop-fecha">Fecha y hora</label>
+                    <input type="datetime-local" id="drop-fecha">
+                </div>
+                <div>
+                    <label for="drop-estado">Estado</label>
+                    <select id="drop-estado">
+                        <option value="proximo">Próximo</option>
+                        <option value="actual">Actual</option>
+                        <option value="pasado">Pasado</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-principal">Agregar drop</button>
+            </form>
+            <div id="lista-drops"></div>
+            <p id="mensaje-drops" class="mensaje" role="status"></p>
+        </section>
+
+        <section class="panel">
+            <h2 id="titulo-form">Agregar prenda</h2>
 
             <form id="form-producto">
                 <label for="nombre">Nombre</label>
-                <input type="text" id="nombre" required>
+                <input type="text" id="nombre" maxlength="100" required>
 
-                <label for="drop">Drop</label>
-                <input type="text" id="drop" placeholder="Ej: Drop diciembre" required>
+                <div class="dos-col">
+                    <div>
+                        <label for="categoria">Categoría</label>
+                        <select id="categoria" required></select>
+                    </div>
+                    <div>
+                        <label for="estilo">Estilo</label>
+                        <input type="text" id="estilo" list="estilos" maxlength="40" placeholder="Ej: oversize">
+                        <datalist id="estilos">
+                            <option value="oversize"></option>
+                            <option value="clásica"></option>
+                            <option value="estampada"></option>
+                        </datalist>
+                    </div>
+                </div>
+
+                <div class="dos-col">
+                    <div>
+                        <label for="precio">Precio ($)</label>
+                        <input type="number" id="precio" min="0" required>
+                    </div>
+                    <div>
+                        <label for="drop-prenda">Drop</label>
+                        <select id="drop-prenda"></select>
+                    </div>
+                </div>
 
                 <label for="descripcion">Descripción</label>
-                <input type="text" id="descripcion" required>
+                <textarea id="descripcion" rows="2" maxlength="1000"></textarea>
 
-                <label for="precio">Precio</label>
-                <input type="number" id="precio" min="0" required>
+                <label for="materiales">Materiales</label>
+                <input type="text" id="materiales" maxlength="500" placeholder="Ej: 100% algodón premium">
 
-                <label for="foto">Foto de la prenda</label>
-                <input type="file" id="foto" accept="image/jpeg,image/png,image/webp" required>
+                <label for="detalles">Detalles (uno por línea)</label>
+                <textarea id="detalles" rows="3" maxlength="1000"></textarea>
 
-                <label for="talles">Talles y stock</label>
-                <input type="text" id="talles" placeholder="Ej: M:2, L:1" required>
+                <fieldset id="bloque-pieza">
+                    <legend>Pieza</legend>
+                    <div class="tres-col">
+                        <div>
+                            <label for="talle">Talle</label>
+                            <input type="text" id="talle" maxlength="20" placeholder="Ej: M, 40, Único" required>
+                        </div>
+                        <div>
+                            <label for="color">Color</label>
+                            <select id="color" required></select>
+                        </div>
+                        <div>
+                            <label for="cantidad">Cantidad</label>
+                            <input type="number" id="cantidad" min="1" value="1" required>
+                        </div>
+                    </div>
+                    <p class="ayuda">Cada prenda es una pieza única: un talle y un color. Si traés dos iguales, subí la cantidad.</p>
+                </fieldset>
 
-                <button type="submit" class="btn-principal">Agregar prenda</button>
+                <fieldset id="bloque-fotos">
+                    <legend>Fotos (JPG, PNG o WEBP, hasta 5 MB cada una)</legend>
+                    <label for="foto-frente">Frente (obligatoria)</label>
+                    <input type="file" id="foto-frente" accept="image/jpeg,image/png,image/webp" required>
+                    <label for="foto-espalda">Espalda</label>
+                    <input type="file" id="foto-espalda" accept="image/jpeg,image/png,image/webp">
+                    <label for="foto-estampado">Estampado</label>
+                    <input type="file" id="foto-estampado" accept="image/jpeg,image/png,image/webp">
+                    <label for="foto-detalle">Detalle</label>
+                    <input type="file" id="foto-detalle" accept="image/jpeg,image/png,image/webp">
+                    <label for="foto-modelo">Puesta en modelo</label>
+                    <input type="file" id="foto-modelo" accept="image/jpeg,image/png,image/webp">
+                </fieldset>
+
+                <div class="botones-form">
+                    <button type="submit" class="btn-principal" id="btn-guardar">Agregar prenda</button>
+                    <button type="button" class="btn-secundario" id="btn-cancelar" hidden>Cancelar edición</button>
+                </div>
             </form>
 
-            <p id="mensaje" class="mensaje"></p>
+            <p id="mensaje" class="mensaje" role="status"></p>
         </section>
 
         <section class="panel">
@@ -65,7 +144,6 @@
     </div>
 </main>
 
-<script src="js/productos.js"></script>
 <script src="js/datos.js"></script>
 <script src="js/admin.js"></script>
 </body>

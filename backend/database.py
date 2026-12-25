@@ -1,5 +1,5 @@
 import os
-from datetime import date
+from datetime import datetime
 from typing import Optional
 
 from sqlalchemy import ForeignKey, create_engine
@@ -31,7 +31,7 @@ class Drop(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     nombre: Mapped[str]
-    fecha: Mapped[Optional[date]] = mapped_column(default=None)
+    fecha: Mapped[Optional[datetime]] = mapped_column(default=None)
     estado: Mapped[str] = mapped_column(default="proximo")   # proximo, actual o pasado
 
     productos: Mapped[list["Producto"]] = relationship(back_populates="drop")
